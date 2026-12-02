@@ -1,0 +1,94 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+class MuzychneTvir {
+protected:
+    string nazva;   
+    int rik;      
+    string avtor;   
+    string zhanr;   
+
+public:
+    
+    MuzychneTvir(const string& n = "", int r = 0,
+                 const string& a = "", const string& z = "")
+        : nazva(n), rik(r), avtor(a), zhanr(z) {}
+
+   
+    void vyvesty() const {
+        cout << "--- Музичний твір ---\n"
+             << "Назва: " << nazva << "\n"
+             << "Рік створення: " << rik << "\n"
+             << "Автор: " << avtor << "\n"
+             << "Жанр: " << zhanr << "\n";
+    }
+};
+
+
+class Zvukozapys {
+protected:
+    int chastota;       
+    string standart;    
+    double tryvalist;  
+
+public:
+   
+    Zvukozapys(int ch = 0, const string& st = "", double t = 0.0)
+        : chastota(ch), standart(st), tryvalist(t) {}
+
+   
+    void vyvesty() const {
+        cout << "--- Звукозапис ---\n"
+             << "Частота: " << chastota << " Гц\n"
+             << "Стандарт запису: " << standart << "\n"
+             << "Тривалість: " << tryvalist << " хв\n";
+    }
+};
+
+
+class MuzychnyiZapys : public MuzychneTvir, public Zvukozapys {
+private:
+    string nosii;            
+    string roztashuvannia;  
+
+public:
+  
+    MuzychnyiZapys(const string& n = "", int r = 0,
+                   const string& a = "", const string& z = "",
+                   int ch = 0, const string& st = "", double t = 0.0,
+                   const string& nos = "", const string& roz = "")
+        : MuzychneTvir(n, r, a, z),
+          Zvukozapys(ch, st, t),
+          nosii(nos), roztashuvannia(roz) {}
+
+    void vyvesty() const {
+        cout << "===== Музичний запис =====\n";
+        MuzychneTvir::vyvesty();   
+        Zvukozapys::vyvesty();    
+        cout << "--- Власні дані запису ---\n"
+             << "Носій: " << nosii << "\n"
+             << "Розташування: " << roztashuvannia << "\n";
+    }
+};
+
+int main() {
+
+    MuzychneTvir tvir("Місячна соната", 1801, "Л. ван Бетховен", "Класична");
+    Zvukozapys zapys(44100, "CD-DA", 15.5);
+
+    tvir.vyvesty();
+    cout << endl;
+    zapys.vyvesty();
+    cout << endl;
+
+
+    MuzychnyiZapys mz("Місячна соната", 1801, "Л. ван Бетховен", "Класична",
+                      44100, "CD-DA", 15.5,
+                      "Компакт-диск", "Шафа 3, полиця 2");
+    mz.vyvesty();
+
+    return 0;
+}
