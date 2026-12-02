@@ -1,0 +1,85 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class IntegerNumber {
+private:
+    int number;
+
+public:
+    IntegerNumber(int n = 0) {
+        number = n;
+    }
+
+
+    int operator^(int power) const {
+        int result = 1;
+
+        for (int i = 0; i < power; i++) {
+            result *= number;
+        }
+
+        return result;
+    }
+
+    bool operator[](int index) const {
+        return number % 2 == 0;
+    }
+
+    bool operator~() const {
+        if (number < 2) {
+            return false;
+        }
+
+        for (int i = 2; i <= sqrt(number); i++) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    void display() const {
+        cout << number;
+    }
+};
+
+int main() {
+    int n, power;
+
+    cout << "Vvedit tsile chislo: ";
+    cin >> n;
+
+    IntegerNumber num(n);
+
+    cout << "\nVvedene chislo: ";
+    num.display();
+
+    cout << "\n\nVvedit stepen: ";
+    cin >> power;
+
+    if (power >= 0) {
+        cout << "Chislo u stepeni " << power
+             << " = " << (num ^ power) << endl;
+    }
+    else {
+        cout << "Stepen ne mozhe buty vidyemnym!" << endl;
+    }
+
+    if (num[0]) {
+        cout << "Chislo parne." << endl;
+    }
+    else {
+        cout << "Chislo neparne." << endl;
+    }
+
+    if (~num) {
+        cout << "Chislo ye prostym." << endl;
+    }
+    else {
+        cout << "Chislo ne ye prostym." << endl;
+    }
+
+    return 0;
+}
